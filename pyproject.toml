@@ -57,6 +57,8 @@ asyncio_default_fixture_loop_scope = "function"
 # Real-API tests spend quota: they run only with an explicit `pytest -m live`.
 addopts = "-m 'not live and not e2e'"
 testpaths = ["tests"]
+# Lets plain `pytest` (as CI runs it) import `tests.conftest`, not only `python -m pytest`.
+pythonpath = ["."]
 markers = [
     "live: hits the real LLM chain (needs API keys; run on demand)",
     "e2e: browser end-to-end tests (needs Playwright)",
