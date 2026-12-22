@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="AskBot: a friendly, concise AI assistant." />
+    <title>AskBot</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <script type="module" src="/js/app.js"></script>
+  </head>
+  <body>
+    <div class="app">
+      <header class="app__header">
+        <h1 class="app__title"><span aria-hidden="true">🤖</span> AskBot</h1>
+        <button type="button" id="clear-btn" class="btn btn--ghost">Clear Chat</button>
+      </header>
+
+      <main class="app__main" id="scroller">
+        <ol id="messages" class="messages" role="log" aria-label="Conversation" aria-live="polite"></ol>
+      </main>
+
+      <footer class="composer">
+        <form id="chat-form" class="composer__form" novalidate>
+          <label for="message-input" class="visually-hidden">Message</label>
+          <textarea
+            id="message-input"
+            class="composer__input"
+            rows="1"
+            maxlength="2000"
+            placeholder="Type your message…"
+            autocomplete="off"
+            enterkeyhint="send"
+          ></textarea>
+          <button type="submit" id="send-btn" class="btn btn--primary" disabled>Send</button>
+        </form>
+        <p id="char-count" class="composer__count">0 / 2000</p>
+        <p class="composer__note">AI can make mistakes. Don't share personal information.</p>
+      </footer>
+    </div>
+  </body>
+</html>
