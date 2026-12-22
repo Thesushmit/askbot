@@ -38,7 +38,7 @@ Audit of the implementation against [askbot.md](askbot.md). Run on 22 Dec 2026.
 
 - The rate limiter and quota cache are per serverless instance (best effort). Use a shared store for real production traffic.
 - `x-forwarded-for` is trusted for the client IP, which is only safe where the platform overwrites it (Vercel).
-- Not verifiable locally, so check on the first deploy: the `functions` path in `vercel.json`, the `[tool.vercel]` entrypoint, and the strict CSP under Vercel's CDN. The strict CSP is only applied by Vercel, so it was never exercised in the local browser runs.
+- Confirmed on the live deployment (askbot-1.vercel.app): entrypoint, static files, security headers including the strict CSP (no console errors), `/api/docs` returning 404, and a Groq reply. Still unconfirmed: that the 30s `maxDuration` setting was applied.
 - Browser end-to-end (Playwright) tests are not written; the UI was exercised manually in a browser.
 - Live provider behaviour (Groq/Gemini model IDs, quotas, the `thinkingLevel` field) is untested without keys. Run `pytest -m live` once keys are set, and re-check §5.1 of the plan.
 - No dependency vulnerability scan was run.
