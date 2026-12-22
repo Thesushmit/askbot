@@ -69,30 +69,15 @@
 ### Architecture
 
 ```mermaid
-flowchart LR
-    subgraph Client["Browser"]
-        UI["Static UI<br/>HTML · CSS · JS"]
-        SS[("sessionStorage")]
-        UI <--> SS
-    end
-
-    subgraph Vercel["Vercel"]
-        CDN["CDN<br/>public/"]
-        subgraph API["FastAPI function"]
-            MW["Request ID<br/>and logging"]
-            RL["Rate limiter"]
-            SVC["Chat service"]
-            RT{"Provider router"}
-            MW --> RL --> SVC --> RT
-        end
-    end
-
-    CDN -->|serves| UI
-    UI -->|POST /api/chat| MW
-    RT -->|1st| G1["Groq<br/>gpt-oss-20b"]
-    RT -->|2nd| G2["Groq<br/>gpt-oss-120b"]
-    RT -->|3rd| GM["Google Gemini<br/>Flash"]
+flowchart TD
+    CDN["Vercel CDN<br/>public/"] -->|serves the page| UI["Browser UI<br/>HTML, CSS, JavaScript"]
+    UI -->|POST /api/chat| API["FastAPI function<br/>request ID, rate limit, validation"]
+    API --> SVC["Chat service<br/>prompt, history, reply cleanup"]
+    SVC --> RT{"Provider router"}
     SVC -.->|optional| DB[("Supabase")]
+    RT -->|1st choice| G1["Groq<br/>gpt-oss-20b"]
+    RT -->|2nd choice| G2["Groq<br/>gpt-oss-120b"]
+    RT -->|3rd choice| GM["Google Gemini<br/>Flash"]
 ```
 
 ### Life of a message
